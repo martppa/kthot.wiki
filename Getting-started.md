@@ -1,5 +1,3 @@
-# Packages
-
 There are several packages you can include in your project. Each package has its own commitment that goes from basic Javascript features and types to complex class generation.
 
 ## Core
