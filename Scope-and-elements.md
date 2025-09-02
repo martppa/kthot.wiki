@@ -36,3 +36,7 @@ println(code)
 ```
 
 The DSL function `Log` replaces the `+console.log` making is easier to read and understand.
+
+## Syntax
+
+Complex statements will always return a JsSyntax object or derivates. JsSyntax implements JsElement, make sure you use the unary plus `+` operator to add the syntax to the scope.
