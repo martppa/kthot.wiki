@@ -71,3 +71,54 @@ val code = js {
 }
 println(code)
 ```
+
+## Variable declaration
+
+To declare a variable you must create a variable definition using `def` function and then calling `declare`
+
+```kotlin
+    val foo = +JsNumber.def("foo")
+        .declare(DeclarationType.Let)
+```
+
+The code above will produce
+
+```javascript
+    let foo
+```
+
+### Assigning a variable
+
+Use the `assignValue` extension function to assign a value to a variable
+
+```kotlin
+    val foo = +JsNumber.def("foo")
+        .declare(DeclarationType.Let)
+    +foo.assignValue(5)
+
+    // Output:
+    // let foo
+    // foo = 5
+```
+
+You can as well do inline assignation
+
+```kotlin
+    val foo = +JsNumber.def("foo")
+        .declare(DeclarationType.Let)
+        .assignValue(5)
+    
+    // Output:
+    // let foo = 5
+```
+
+### Variable assignation using DSL
+
+It's recommended to use DSL functions to achieve the same result a bit simpler
+
+```kotlin
+    val foo = Let { JsNumber.def("foo") } assign 5
+
+    // Output:
+    // let foo = 5
+```
