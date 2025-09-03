@@ -20,7 +20,7 @@ println(code)
 
 ### Accessing data
 
-Array type is designed like JavaScript structure, dealing with data is like in JavaScript.
+Array type is designed like the JavaScript structure, dealing with data is like in JavaScript.
 
 ```kotlin
 val syntax = js {
@@ -34,4 +34,22 @@ println(syntax)
 // const numbers = [0, 1, 2, 3, 4]
 // const firstElement = numbers[0]
 // console.log(firstElement)
+```
+
+### Adding values
+
+Use the `push` function of the array type.
+
+```kotlin
+val syntax = js {
+    val numbers = Const { JsArray.def<JsNumber>("numbers") } assign JsArray.value(0.js, 1.js, 2.js, 3.js, 4.js)
+    +numbers.push(5.js, 6.js)
+    Log(numbers)
+}
+println(syntax)
+
+// Output:
+// const numbers = [0, 1, 2, 3, 4]
+// numbers.push(5, 6)
+// console.log(numbers)
 ```
