@@ -70,6 +70,9 @@ val code = js {
     +foo
 }
 println(code)
+
+// Output:
+// 5
 ```
 
 ## Variable declaration
