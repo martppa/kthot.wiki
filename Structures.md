@@ -17,3 +17,21 @@ println(code)
 // const numbers = [0, 1, 2, 3, 4]
 // console.log(numbers)
 ```
+
+### Accessing data
+
+Array type is designed like JavaScript structure, dealing with data is like in JavaScript.
+
+```kotlin
+val syntax = js {
+    val numbers = Const { JsArray.def<JsNumber>("numbers") } assign JsArray.value(0.js, 1.js, 2.js, 3.js, 4.js)
+    val firstElement = Const { JsNumber.def("firstElement") } assign numbers[0]
+    Log(firstElement)
+}
+println(syntax)
+
+// Output:
+// const numbers = [0, 1, 2, 3, 4]
+// const firstElement = numbers[0]
+// console.log(firstElement)
+```
