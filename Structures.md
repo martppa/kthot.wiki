@@ -53,3 +53,7 @@ println(syntax)
 // numbers.push(5, 6)
 // console.log(numbers)
 ```
+
+### Other functionalities
+
+Array type has the same functions available in JavaScript. Use autocompletion and methods documentation. If method documentation not available you can check JavaScript documentation as well.
