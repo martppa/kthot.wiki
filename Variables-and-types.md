@@ -62,7 +62,7 @@ println(code)
 
 ### Value
 
-A value type object is reference to a value itself. In the example below, the value of `foo` variable is literally `5`.
+A value type object is a reference to a value itself. In the example below, the value of `foo` variable is literally `5`.
 
 ```kotlin
 val code = js {
