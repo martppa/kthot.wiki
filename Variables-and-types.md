@@ -122,3 +122,17 @@ It's recommended to use DSL functions to achieve the same result a bit simpler
     // Output:
     // let foo = 5
 ```
+
+### Referencing variables
+
+In previous sample codes a Kotlin variable named `foo` is created. It references the defined JavaScript variable. In the code below `foo` is printed using the DSL function `Log`.
+
+
+```kotlin
+    val foo = Let { JsNumber.def("foo") } assign 5
+    Log(foo)
+
+    // Output:
+    // let foo = 5
+    // console.log(foo)
+```
