@@ -20,7 +20,7 @@ There are several ways of declaring and dealing with types in KotlinJsl. You can
 
 ### Definition
 
-A definition type object refers to a declaration of a variable. To create a definition you need to call the static extension function `def` and provide a name to your variable. If a name is not provided, a sequential name will be created.
+A definition type object refers to a declaration of a variable. To create a definition you need to call the static extension function `def` and provide a name to your variable. If a name is not provided, a sequential name will be created. Provided names must comply JavaScript naming policy. Definition objects are required, for example, at variable declaration.
 
 ```kotlin
 val code = js {
@@ -36,14 +36,38 @@ The `foo` Kotlin variable points to JavaScript `string` definition variable. Thi
     foo
 ```
 
-On definitions, the operator can also be called at assignation, leading to the same result.
+### References
+
+A reference type object refers to a variable or JavaScript statement that results in a value reference. To declare a reference use the static extension `ref`. If you don't provide a name, a sequential name will be provided. There's no restriction for a reference name.
 
 ```kotlin
 val code = js {
-    val foo = +JsString.def("foo")
-    foo
+    val foo = JsString.ref("foo")
+    +foo
 }
 println(code)
 ```
 
+### Syntax
 
+A syntax type object behaves like references (a syntax is a reference), however, it's intended to deal with more complex statements. To create a syntax based object use the static extension function `syntax` at any type. When creating a syntax reference you must provide a value. This value refers to the actual JavaScript statement.
+
+```kotlin
+val code = js {
+    val foo = JsString.syntax("foo")
+    +foo
+}
+println(code)
+```
+
+### Value
+
+A value type object is reference to a value itself. In the example below, the value of `foo` variable is literally `5`.
+
+```kotlin
+val code = js {
+    val foo = JsNumber.value(5)
+    +foo
+}
+println(code)
+```
