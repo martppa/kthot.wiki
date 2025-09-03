@@ -56,4 +56,4 @@ println(syntax)
 
 ### Other functionalities
 
-Array type has the same functions available in JavaScript. Use autocompletion and methods documentation. If method documentation not available you can check JavaScript documentation as well.
+Array type has the same functions available as in JavaScript. Use autocompletion and methods documentation. If method documentation not available you can check JavaScript documentation as well.
