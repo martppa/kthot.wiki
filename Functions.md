@@ -54,5 +54,7 @@ println(code)
 // }
 ```
 
+Apply the same for up to 5 arguments.
+
 ## Referencing a function
 
