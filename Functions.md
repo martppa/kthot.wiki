@@ -35,3 +35,24 @@ println(code)
 //     console.log('Called from inside a function')
 // }
 ```
+
+### Function with arguments
+
+Declaring a function with one or more arguments is similar to the zero arguments function. You just need to specify the argument definition.
+
+```kotlin
+val code = js {
+    Function(name = "printLog", param1 = JsString.def("text")) { param1 ->
+        Log(param1)
+    }
+}
+println(code)
+
+// Output:
+// function printLog(text) {
+//     console.log(text)
+// }
+```
+
+## Referencing a function
+
