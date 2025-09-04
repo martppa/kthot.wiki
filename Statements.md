@@ -1,3 +1,5 @@
+## If statement
+
 You can declare `if` statements using the `If` dsl function.
 
 ```kotlin
@@ -46,3 +48,37 @@ Alternatively you can use the standard way.
     Log("else!")
 }
 ```
+
+## Switch statement
+
+You can define a switch statement as the example below:
+
+```kotlin
+val syntax = js {
+    val number = Const { JsNumber.def("number") } assign 4
+    Switch(number) {
+        Case(2.js) {
+            Log("Es un" + 2)
+            Break
+        }
+        Case(4.js, 8.js) {
+            Log("Es un " + 4 + " o un " + 8)
+            Break
+        }
+    }
+}
+println(syntax)
+
+// Output:
+// const number = 4
+// switch(number) {
+//    case 2:
+//        console.log('Es un2')
+//        break
+//    case 4:
+//    case 8:
+//        console.log('Es un 4 o un 8')
+//        break
+// }
+```
+
