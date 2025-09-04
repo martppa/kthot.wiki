@@ -58,3 +58,44 @@ Apply the same for up to 5 arguments.
 
 ## Referencing a function
 
+To reference a function assign it to a variable. You can invoke it on demand.
+
+### Calling zero argument function
+
+```kotlin
+val code = js {
+    val printLog = Function("printLog") {
+        Log("Called from inside a function")
+    }
+    
+    printLog()
+}
+println(code)
+
+// Output:
+// function printLog() {
+//     console.log('Called from inside a function')
+// }
+// printLog()
+```
+
+### Calling a function with parameters
+
+Calling a function with parameter does not differ from calling a no-parameter function, you just need to pass the parameter just like you would do in Kotlin.
+
+```kotlin
+val code = js {
+    val printLog = Function(name = "printLog", param1 = JsString.def("text")) { param1 ->
+        Log(param1)
+    }
+
+    +printLog("Text passed as parameter".js)
+}
+println(code)
+
+// Output:
+// function printLog(text) {
+//     console.log(text)
+// }
+// +printLog("Text passed as parameter")
+```
