@@ -68,7 +68,7 @@ val code = js {
         Log("Called from inside a function")
     }
     
-    printLog()
+    +printLog()
 }
 println(code)
 
