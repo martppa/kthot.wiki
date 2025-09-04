@@ -30,5 +30,5 @@ Log(sum(5.js, 4.js))
 // const sum = (first, second) => {
 //     return first + second
 // }
-console.log(sum(5, 4))
+// console.log(sum(5, 4))
 ```
