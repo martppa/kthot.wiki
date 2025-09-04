@@ -99,3 +99,26 @@ println(code)
 // }
 // +printLog("Text passed as parameter")
 ```
+
+## Returning data
+
+In order to return data from a function call the DSL function `Return` as the last statement of the function's body.
+
+```kotlin
+val sumNumbers = Function(
+    name = "sumNumbers",
+    param1 = JsNumber.def("first"),
+    param2 = JsNumber.def("second")) { first, second ->
+    Return { first + second }
+}
+
+val result = Const { JsNumber.def("result") } assign sumNumbers(1.js, 2.js)
+Log(result)
+
+// Output:
+// function sumNumbers(first, second) {
+//     return first + second
+// }
+// const result = sumNumbers(1, 2)
+// console.log(result)
+```
