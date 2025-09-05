@@ -10,7 +10,7 @@ dependencies {
 
 ## Integration
 
-Javascript code can be integrated with the Html DSL using `jslScript` function
+Javascript code can be integrated with the Html DSL using `jslScript` function. In the example below, the function reference is defined in a higher scope to allow nested code access it. Note that the same name was used.
 
 ```Kotlin
 val html = createHTML().html {
