@@ -72,3 +72,57 @@ For ({ Const { JsObject.def("key") } }, obj) {
 //    console.log(obj[key])
 // }
 ```
+
+## While loops
+
+### While
+
+While loops require a condition, just like in JavaScript.
+
+```kotlin
+val counter = Let { JsNumber.def("counter") } assign 0
+While(counter lt 5.js) {
+    +counter.postInc()
+    Log(counter)
+}
+
+// Output:
+// let counter = 0
+// while (counter < 5) {
+//    counter++
+//    console.log(counter)
+// }
+```
+
+### Do While
+
+```kotlin
+val counter = Let { JsNumber.def("counter") } assign 0
+DoWhile(counter lt 5.js) {
+    counter.postInc()
+    Log(counter)
+}
+
+// Output:
+let counter = 0
+// do {
+//    console.log(counter)
+// } while (counter < 5)
+```
+
+### Collection for-each loop
+
+Inline collection `forEach` function is also supported.
+
+```kotlin
+val numbers = Const { JsArray.def<JsNumber>("numbers") } assign JsArray.value(0.js, 1.js, 2.js)
++numbers.forEach(jsLambda(param = JsNumber.def("number")) {
+    Log(it)
+})
+
+// Output:
+// const numbers = [0, 1, 2]
+// numbers.forEach((number) => {
+//    console.log(number)
+// })
+```
