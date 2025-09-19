@@ -75,6 +75,25 @@ println(code)
 // 5
 ```
 
+**String placeholders**
+
+Sometimes you may want to place values within string values. To achieve this, place placeholders inside the string value. Use `#` + position indicator to define a placeholder.
+
+```kotlin
+val error = Const { JsError.def("error") } assign JsError.new("Internal failure")
+Log(JsString.value("An error occurred: #0", error))
+
+// const error = new Error('Internal failure')
+// console.log(`An error occurred: ${error}`)
+```
+
+You can change the holder character by specifying it
+
+```kotlin
+val error = Const { JsError.def("error") } assign JsError.new("Internal failure")
+Log(JsString.value("An error occurred: _0", error, holder = "_"))
+```
+
 ## Variable declaration
 
 To declare a variable you must create a variable definition using `def` function and then calling `declare`
