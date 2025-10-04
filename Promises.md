@@ -99,7 +99,7 @@ As for `then` function you can so the same with `onCatch`.
 
 ## Calling finally function
 
-To react to promise' `finally` function call `doFinally `. You can use both kind of lambdas at `onFinally`.
+To react to promise' `finally` function, call `doFinally `. You can use both kind of lambdas at `onFinally`.
 
 ```kotlin
 +promise1.doFinally {
