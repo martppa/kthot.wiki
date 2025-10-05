@@ -1,6 +1,5 @@
-# Kotlin JSL
-
-Kotlin JSL is a type-safe Kotlin DSL for JavaScript. It's intended to help Kotlin developers write, reuse and interact with Javascript without [WASM](https://kotlinlang.org/docs/wasm-overview.html).
+# Kthot
+Kthot is a type-safe Kotlin DSL for JavaScript. It's intended to help Kotlin developers write, reuse and interact with Javascript without [WASM](https://kotlinlang.org/docs/wasm-overview.html).
 
 # Motivation
 
