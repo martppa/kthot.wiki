@@ -1,4 +1,4 @@
-KotlinJSL supports several loop statements, find them listed below.
+Kthot supports several loop statements, find them listed below.
 
 ## For loops
 
