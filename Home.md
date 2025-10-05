@@ -1,4 +1,4 @@
-# Welcome to the KotlinJSL wiki!
+# Welcome to the Kthot wiki!
 
 Please read carefully in order to understand how this library works.
 
