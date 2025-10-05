@@ -1,4 +1,4 @@
-KotlinJSL has two main entities you must consider, the scope and the elements. Elements are being rendered within scopes to generate the desired JavaScript code.
+Kthot has two main entities you must consider, the scope and the elements. Elements are being rendered within scopes to generate the desired JavaScript code.
 
 ## Scope
 
