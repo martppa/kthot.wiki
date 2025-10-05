@@ -1,6 +1,6 @@
 ## Types
 
-KotlinJsl operates with all JavaScript basic types:
+Kthot operates with all JavaScript basic types:
 
 ### Basic types
 
