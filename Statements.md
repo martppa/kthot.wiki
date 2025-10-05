@@ -55,7 +55,7 @@ You can define a switch statement as the example below:
 
 ```kotlin
 val syntax = js {
-    val number = Const { JsNumber.def("number") } assign 4
+    val number = Const { JsNumber.def("number") } assign 4.js
     Switch(number) {
         Case(2.js) {
             Log("Es un" + 2)
