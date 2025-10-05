@@ -1,4 +1,4 @@
-JsPromise objects are the core of asynchrony in KotlinJs. Every async lambda or function return a `JsPromise` object.
+JsPromise objects are the core of asynchrony in Kthot. Every async lambda or function return a `JsPromise` object.
 
 ## Creation
 Promises can be instantiated using the `new` function. Promises can be declared to return a value or none.
