@@ -4,7 +4,7 @@ In order to include the DSL support for Kotlin Html DSL, add the following depen
 
 ```groovy
 dependencies {
-    implementation "net.asere.kotlin:js-dsl-html:$version"
+    implementation "net.asere.kthot:kthot-html:$version"
 }
 ```
 
