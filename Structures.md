@@ -1,6 +1,6 @@
 ## Array
 
-Array data structure in KotlinJSL is designed to support generics and behave like that.
+Array data structure in Kthot is designed to support generics and behave like that.
 
 ### Declaration
 
