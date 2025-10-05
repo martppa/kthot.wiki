@@ -8,6 +8,12 @@ To install the core package add this dependency to your gradle file:
 
 `implementation "net.asere.kthot:kthot:$version"`
 
+To initialise the library run:
+
+```kotlin
+KthotCore.initialize()
+```
+
 ## Dom 
 
 The Dom package allows you deal with Javascript DOM.  
@@ -15,6 +21,12 @@ The Dom package allows you deal with Javascript DOM.
 To install the Dom package add this dependency to your gradle file:
 
 `implementation "net.asere.kthot:kthot-dom:$version"`
+
+To initialise the DOM library run:
+
+```kotlin
+KthotDom.initialize()
+```
 
 ## Html
 
@@ -36,6 +48,12 @@ ksp "net.asere.kthot:kthot-ksp:$version"
 ```
 
 Important: Make sure you install the Ksp plugin. [KSP Quick Start](https://kotlinlang.org/docs/ksp-quickstart.html)
+
+To initialise the library from KSP run:
+
+```kotlin
+Kthot.initialize()
+```
 
 ## Hello World
 
