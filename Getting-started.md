@@ -6,7 +6,7 @@ The core package provides basic JavaScript code generation such as basic data ty
 
 To install the core package add this dependency to your gradle file:
 
-`implementation "net.asere.kotlin:js-dsl:$version"`
+`implementation "net.asere.kthot:kthot:$version"`
 
 ## Dom 
 
@@ -14,7 +14,7 @@ The Dom package allows you deal with Javascript DOM.
 
 To install the Dom package add this dependency to your gradle file:
 
-`implementation "net.asere.kotlin:js-dsl-dom:$version"`
+`implementation "net.asere.kthot:kthot-dom:$version"`
 
 ## Html
 
@@ -22,7 +22,7 @@ To install the Dom package add this dependency to your gradle file:
 
 To install the Html package add the following line to your gradle file:
 
-`implementation "net.asere.kotlin:js-dsl-html:$version"`
+`implementation "net.asere.kthot:kthot-html:$version"`
 
 ## Ksp
 
@@ -31,8 +31,8 @@ The Ksp package grants users the ability to generate new types. Use the Ksp pack
 To install the Ksp package you must add the following lines to your gradle file:
 
 ```
-implementation "net.asere.kotlin:js-dsl-ksp:$version"
-ksp "net.asere.kotlin:js-dsl-ksp:$version"
+implementation "net.asere.kthot:kthot-ksp:$version"
+ksp "net.asere.kthot:kthot-ksp:$version"
 ```
 
 Important: Make sure you install the Ksp plugin. [KSP Quick Start](https://kotlinlang.org/docs/ksp-quickstart.html)
