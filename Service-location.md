@@ -8,7 +8,7 @@ To register all types make sure you initialize the library before usage, typical
 fun main() {
     // Initialisation code
 
-    KotlinJsl.initialize()
+    Kthot.initialize()
 
     // Further init code
 }
@@ -16,13 +16,23 @@ fun main() {
 
 ## Registering a custom builder
 
-To register a custom builder use the top level function `register`
+To register a custom builder use the top level function `register`. It's recommended to declare custom registrations before Kthot's initialization, this way you make sure types are registered before.
 
 ```kotlin
 register(MyCustomType::syntax)
+
+// Kthot initialisation
 ```
 
 _The syntax function in this case is builder function associated to JavaScript types generated or present in KotlinJsl. You would have to build your own if not present._
+
+### Registering typed builders
+
+`JsArray` is a typed builder. Kthot can't build a `JsArray` object cause it does not know the type. To achieve this, you need to register the type you are dealing with. The example below shows how to register a custom builder for `JsArray` of a `JsPromise` of a `JsNumber`.
+
+```kotlin
+register { element, isNullable -> JsArray.syntax<JsPromise<JsNumber>>(value = element, isNullable = isNullable, typeBuilder = ::provide) }
+```
 
 ## Provide builders
 
