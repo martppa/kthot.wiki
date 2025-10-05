@@ -1,6 +1,6 @@
 ## Declaration
 
-To declare functions in KotlinJSL use the DSL `Function` function. Functions like every other element require a name. If the name is not provided, it will create a sequential one.
+To declare functions in Kthot use the DSL `Function` function. Functions like every other element require a name. If the name is not provided, it will create a sequential one.
 
 ### No argument function
 
