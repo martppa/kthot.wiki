@@ -1,6 +1,6 @@
 # Async element
 
-Asynchrony in KotlinJSL is designed to be as close as possible to the Javascript experience. Asynchrony is mimicked through the `JsPromise` class which represents the `Promise` API in Javascript. Asynchronous functions or lambdas are callable type that return a `JsPromise`, no matter if you are building a non-returning function or lambda. You can create async functions and lambdas using their respective builders. Just like normal functions and lambdas, you can create up to 5 parameters callable of both kinds.
+Asynchrony in Kthot is designed to be as close as possible to the Javascript experience. Asynchrony is mimicked through the `JsPromise` class which represents the `Promise` API in Javascript. Asynchronous functions or lambdas are callable type that return a `JsPromise`, no matter if you are building a non-returning function or lambda. You can create async functions and lambdas using their respective builders. Just like normal functions and lambdas, you can create up to 5 parameters callable of both kinds.
 
 ## Async lambdas
 
