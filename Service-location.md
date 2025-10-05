@@ -1,4 +1,4 @@
-Data types in KotlinJSL aren't real; they're used to represent and type the syntax. For this reason, each data type has a **builder** registered in a **service locator**. When generic data is used, the builders will allow them to be built when required. Every class created will also have a builder registered.
+Data types in Kthot aren't real; they're used to represent and type the syntax. For this reason, each data type has a **builder** registered in a **service locator**. When generic data is used, the builders will allow them to be built when required. Every class created will also have a builder registered.
 
 ## Service locator initialisation
 
