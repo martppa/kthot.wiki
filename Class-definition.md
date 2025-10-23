@@ -141,5 +141,30 @@ internal class _FooJsDefinition @JsConstructor constructor(
 }
 ```
 
+## Instance of
 
+You can apply `instanceOf` instruction by calling `InstanceOf` operator.
+
+```kotlin
+val script = js {
+    val number = Const { JsNumber.def("number") } assign 10.js
+    Log(number instanceOf jsTypeOf(JsNumber::class))
+}
+println(script)
+```
+
+## Casting
+
+There are no restrictions on casting. You can cast any type to another by building the new type using its syntaxical builder and passing the value you want to cast.
+
+```kotlin
+fun main() {
+    val script = js {
+        val number = Const { JsNumber.def("numberValue") } assign 10.js
+        val stringNumber = Const { JsString.def("stringNumber") } assign JsString.syntax(number)
+        Log(stringNumber)
+    }
+    println(script)
+}
+```
 
