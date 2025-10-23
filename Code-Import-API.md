@@ -26,7 +26,3 @@ private interface _FetchFunctionApi {
     fun <T : JsValue> fetch(url: JsString): JsPromise<JsResponse<T>>
 }
 ```
-
-## Import url
-
-Defining code that is not integrated in JavaScript standard library you can set the url of the code using the `import` parameter of the annotation.
