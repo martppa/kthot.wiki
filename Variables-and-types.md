@@ -158,3 +158,11 @@ In previous sample codes a Kotlin variable named `foo` is created. It references
     // let foo = 5
     // console.log(foo)
 ```
+
+### Type safety
+
+Kthot is completely type-safe. Assigning incompatible types is not allowed.
+
+```kotlin
+val foo = Let { JsNumber.def("foo") } assign JsString.value("Hi") // This will no compile!
+```
