@@ -25,7 +25,6 @@ internal class _FooJsDefinition : JavaScriptClass()
 ```
 
 Since JsClass annotation's name parameter is assigned, the generated JavaScript class is named as its value.
-```
 
 ## Complex declaration
 
