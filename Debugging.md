@@ -1,0 +1,1 @@
+Unfortunately, Kthot only generates code via DSL and there is no debugging support. However, the generated JavaScript code can be debugged using the browser like any JavaScript project.
