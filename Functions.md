@@ -122,3 +122,18 @@ Log(result)
 // const result = sumNumbers(1, 2)
 // console.log(result)
 ```
+
+## Function files
+
+You can build files with functions in order to be imported. For that you need to install the KSP package.
+
+## Defining a function file
+
+@JsFunctionFile(name = "JsCustomFuncton")
+internal class _CustomFunctionDefinition : JavaScriptFile() {
+    @JsAsync
+    @JsFunction
+    fun <T : JsValue> getValue(): JsNumber = JsNumber.syntax(js {
+        Return 5.js
+    })
+}
