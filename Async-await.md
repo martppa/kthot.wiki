@@ -155,7 +155,7 @@ Rejected promises can be caught by using a try-catch block.
 val syntax = js {
     val functionRef = AsyncResultFunction(name = "printMessage", JsString.def("message")) {
         Log(it)
-        Throw { JsError.value("Thrown error") }
+        Throw { JsError.new("Thrown error") }
         Return { "Value returned!".js }
     }
     Try {
@@ -171,7 +171,7 @@ println(syntax)
 // Output:
 // async function printMessage(message) {
 //     console.log(message)
-//     throw Error('Thrown error')
+//     throw new Error('Thrown error')
 //     return 'Value returned!'
 // }
 // try {
