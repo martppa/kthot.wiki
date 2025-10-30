@@ -134,7 +134,7 @@ You can build files with functions in order to be imported. For that you need to
 internal class _CustomFunctionDefinition : JavaScriptFile() {
     @JsAsync
     @JsFunction
-    fun <T : JsValue> getValue(): JsNumber = JsNumber.syntax(js {
+    fun getValue(): JsNumber = JsNumber.syntax(js {
         Return 5.js
     })
 }
