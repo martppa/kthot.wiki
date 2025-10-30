@@ -129,6 +129,7 @@ You can build files with functions in order to be imported. For that you need to
 
 ## Defining a function file
 
+```kotlin
 @JsFunctionFile(name = "JsCustomFuncton")
 internal class _CustomFunctionDefinition : JavaScriptFile() {
     @JsAsync
@@ -137,3 +138,4 @@ internal class _CustomFunctionDefinition : JavaScriptFile() {
         Return 5.js
     })
 }
+```
