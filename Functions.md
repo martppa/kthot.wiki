@@ -130,11 +130,11 @@ You can build files with functions in order to be imported. For that you need to
 ## Defining a function file
 
 ```kotlin
-@JsFunctionFile(name = "JsCustomFuncton")
-internal class _CustomFunctionDefinition : JavaScriptFile() {
+@JsFunctionFile(name = "JsCustomFunctions")
+internal class _CustomFunctionDefinition : JavaScriptModule() {
     @JsAsync
     @JsFunction
-    fun getValue(): JsNumber = JsNumber.syntax(js {
+    fun getValue(): JsPromise<JsNumber> = JsPromise.syntax(js {
         Return 5.js
     })
 }
