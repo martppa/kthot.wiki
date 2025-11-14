@@ -167,3 +167,42 @@ fun main() {
 }
 ```
 
+## Importing other modules
+
+Every created class or functions module has a companion `Module` object. You can import the Module using `importModule` function in the constructor block.
+
+```kotlin
+@JsFunctionModule(name = "JsRepoDataSource")
+internal class _RepoFetchJsDefinition : JavaScriptModule() {
+    init {
+        importModule(JsRepo.Module)
+        importModule(JsFetchData.Module)
+    }
+
+    @JsAsync
+    @JsFunction
+    fun fetchRepos(): JsPromise<JsArray<JsRepo>> = JsPromise.syntax(js {
+        val data = Const { JsFetchData.def("data") } assign JsFetchData.new()
+        data.method assign FETCH_METHOD_GET
+        val response = Const { JsResponse.def<JsArray<JsRepo>>("response") } assign await {
+            JsFetch.fetch(
+                url = "https://api.github.com/orgs/microsoft/repos".js,
+                data = data
+            )
+        }
+        Return { response.json() }
+    })
+}
+```
+
+### Importing a module from Html DSL
+
+Each generated JavaScript module, no matter whether it’s a class or functions module, it can be accessed using its companion object `Module`. Pass it to the `Import` function in order to import it. Optionally, you can provide the desired elements you want to import. If not specified, all of them will then be included. In the example below, we are importing the function `fetchRepos` of the module `JsRepoDataSource`.
+
+```kotlin
+// Previous Html DSL code
+jslScript {
+  Import(JsRepoDataSource.Module, JsRepoDataSource.Module.fetchRepos)
+// Further Kthot script
+```
+
