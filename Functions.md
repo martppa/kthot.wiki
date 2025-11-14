@@ -123,11 +123,11 @@ Log(result)
 // console.log(result)
 ```
 
-## Function files
+## Functions module
 
 You can build modules with functions in order to be imported. For that you need to install the KSP package.
 
-## Defining a function module
+## Defining a functions module
 
 ```kotlin
 @JsFunctionFile(name = "JsCustomFunctions")
