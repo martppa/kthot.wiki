@@ -125,9 +125,9 @@ Log(result)
 
 ## Function files
 
-You can build files with functions in order to be imported. For that you need to install the KSP package.
+You can build modules with functions in order to be imported. For that you need to install the KSP package.
 
-## Defining a function file
+## Defining a function module
 
 ```kotlin
 @JsFunctionFile(name = "JsCustomFunctions")
