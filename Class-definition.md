@@ -39,7 +39,7 @@ requirement. Make sure declaration type of paramters are references. Only refere
 @JsClass(name = "JsFoo")
 internal class _FooJsDefinition : JavaScriptClass() {
     @JsProperty
-    lateinit var bar: JsStringRef
+    var bar: JsStringRef = JsString.ref("bar")
 }
 ```
 
@@ -51,9 +51,9 @@ To declare classes with constructors where to pass paramteres you must define th
 @JsClass(name = "JsFoo")
 internal class _FooJsDefinition @JsConstructor constructor(
     @JsProperty
-    val boo: JsNumberRef,
+    val boo: JsNumberRef = JsNumber.ref("boo"),
     @JsProperty
-    val tik: JsBooleanRef,
+    val tik: JsBooleanRef = JsBoolean.ref("tik"),
 ) : JavaScriptClass() {
 
     init {
@@ -67,18 +67,18 @@ internal class _FooJsDefinition @JsConstructor constructor(
 
 ### Defining functions
 
-Functions must always return a JsSyntax, no matter the type, but its syntax variant. 
+Functions must always return a JsSyntax, no matter the type, but a syntax subtype. 
 
 **Simple function declaration**
 
-Declaration of a function with no parameter and no return value.
+Declaration of a function with no parameter and no return value. Such a function must return a `JsNothing` value.
 
 ```kotlin
 @JsClass(name = "JsFoo")
 internal class _FooJsDefinition : JavaScriptClass() {
 
     @JsFunction
-    fun bark() = js { 
+    fun bark() = JsNothing.syntax { 
         Log("foo")
     }
 }
@@ -93,13 +93,80 @@ Declaration of a class with a function that receives two parameters and sum them
 internal class _FooJsDefinition : JavaScriptClass() {
 
     @JsFunction
-    fun sum(value1: JsNumber, value2: JsNumber): JsNumber = JsNumber.syntax(js {
+    fun sum(value1: JsNumber, value2: JsNumber): JsNumber = JsNumber.syntax {
         Return { value1 + value2 }
-    })
+    }
 }
 ```
 
-When defining a returning value function, you must specify the return value type. Create the body of the function using the `syntax` builder extension function of the type passing a custom sintax using the `js` function.
+## Generic classes
+
+To create a generic class define it just like you would do in Kotlin. Type parameters must be bound to 'JsValue' or any of its subclasses or 'JsReference<JsValue>'.
+
+```kotlin
+@JsClass(name = "JsFooGeneric")
+class FooGeneric<T : JsReference<JsValue>> @JsConstructor constructor(
+    @JsProperty
+    val property: T
+) : JavaScriptClass() {
+
+    init {
+        Constructor {
+            This.property assign property
+        }
+    }
+
+    @JsFunction
+    fun updateProperty(value: T): JsNothing = JsNothing.syntax {
+        property assign value
+    }
+}
+```
+
+In Kthot only references can be assigned. That's the reason why the type parameter `T` is bound to `JsReference`.
+
+### Returning generic values
+
+If the generic type property is not provided via constructor you need a builder for that type.
+
+```kotlin
+@JsClass(name = "JsFooGeneric")
+class FooGeneric<T : JsReference<JsValue>> @JsConstructor constructor(
+    tBuilder: (JsElement) -> T
+) : JavaScriptClass() {
+
+    @JsProperty
+    val property: T = tBuilder.syntax("property")
+
+    @JsFunction
+    fun updateProperty(value: T): JsNothing = JsNothing.syntax {
+        property assign value
+    }
+}
+```
+
+When defining a returning value function, you must specify the return value type. Create the body of the function using the `syntax` builder extension function.
+
+```kotlin
+@JsClass(name = "JsFooGeneric")
+class FooGeneric<T : JsReference<JsValue>> @JsConstructor constructor(
+    val tBuilder: (JsElement) -> T
+) : JavaScriptClass() {
+
+    @JsProperty
+    val property: T = tBuilder.syntax("property")
+
+    @JsFunction
+    fun updateProperty(value: T): JsNothing = JsNothing.syntax {
+        property assign value
+    }
+
+    @JsFunction
+    fun getProperty(): T = tBuilder.syntax {
+        Return { property }
+    }
+}
+```
 
 ## Hierarchy
 
@@ -109,7 +176,7 @@ To define a child class in JavaScript define and extend it from another JavaScri
 @JsClass(name = "JsBar")
 internal open class _BarJsDefinition @JsConstructor constructor(
     @JsProperty
-    open val value1: JsStringRef
+    open val value1: JsStringRef = JsString.ref("value1")
 ) : JavaScriptClass() {
 
     init {
@@ -121,9 +188,9 @@ internal open class _BarJsDefinition @JsConstructor constructor(
 
 @JsClass(name = "JsFoo")
 internal class _FooJsDefinition @JsConstructor constructor(
-    value1: JsStringRef,
+    value1: JsStringRef = JsString.ref("value1"),
     @JsProperty
-    val childValue: JsNumberRef,
+    val childValue: JsNumberRef = JsNumber.ref("childValue"),
 ) : _BarJsDefinition(value1) {
 
     init {
@@ -134,9 +201,9 @@ internal class _FooJsDefinition @JsConstructor constructor(
     }
 
     @JsFunction
-    fun sum(value1: JsNumber, value2: JsNumber): JsNumber = JsNumber.syntax(js {
+    fun sum(value1: JsNumber, value2: JsNumber): JsNumber = JsNumber.syntax {
         Return { value1 + value2 }
-    })
+    }
 }
 ```
 
@@ -154,7 +221,7 @@ println(script)
 
 ## Casting
 
-There are no restrictions on casting. You can cast any type to another by building the new type using its syntaxical builder and passing the value you want to cast.
+There are no restrictions on casting. You can cast any type to another by building the new type using its syntactical builder and passing the value you want to cast.
 
 ```kotlin
 fun main() {
@@ -181,7 +248,7 @@ internal class _RepoFetchJsDefinition : JavaScriptModule() {
 
     @JsAsync
     @JsFunction
-    fun fetchRepos(): JsPromise<JsArray<JsRepo>> = JsPromise.syntax(js {
+    fun fetchRepos(): JsPromise<JsArray<JsRepo>> = JsPromise.syntax {
         val data = Const { JsFetchData.def("data") } assign JsFetchData.new()
         data.method assign FETCH_METHOD_GET
         val response = Const { JsResponse.def<JsArray<JsRepo>>("response") } assign await {
@@ -191,7 +258,7 @@ internal class _RepoFetchJsDefinition : JavaScriptModule() {
             )
         }
         Return { response.json() }
-    })
+    }
 }
 ```
 
