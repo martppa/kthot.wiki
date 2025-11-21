@@ -108,7 +108,8 @@ In order to return data from a function call the DSL function `Return` as the la
 val sumNumbers = Function(
     name = "sumNumbers",
     param1 = JsNumber.def("first"),
-    param2 = JsNumber.def("second")) { first, second ->
+    param2 = JsNumber.def("second")
+) { first, second ->
     Return { first + second }
 }
 
@@ -121,21 +122,4 @@ Log(result)
 // }
 // const result = sumNumbers(1, 2)
 // console.log(result)
-```
-
-## Functions module
-
-You can build modules with functions in order to be imported. For that you need to install the KSP package.
-
-## Defining a functions module
-
-```kotlin
-@JsFunctionFile(name = "JsCustomFunctions")
-internal class _CustomFunctionDefinition : JavaScriptModule() {
-    @JsAsync
-    @JsFunction
-    fun getValue(): JsPromise<JsNumber> = JsPromise.syntax(js {
-        Return 5.js
-    })
-}
 ```
